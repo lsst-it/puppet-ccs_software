@@ -46,6 +46,22 @@ org.lsst.ccs.apc.user = someuser
 "))
         end
       end
+
+      context 'with db_secrets' do
+        let(:params) do
+          {
+            db_secrets: true,
+            db_username: sensitive('someuser'),
+            db_password: sensitive('somepass'),
+          }
+        end
+
+        it do
+          is_expected.to contain_file('/etc/ccs/ccsDbSecrets.properties')
+            .with_content(sensitive(%r{^ccs_db.user=someuser$}))
+            .with_content(sensitive(%r{^ccs_db.password=somepass$}))
+        end
+      end
     end
   end
 end
