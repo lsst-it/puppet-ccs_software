@@ -49,6 +49,12 @@ The following parameters are available in the `ccs_software` class:
 * [`db_secrets`](#-ccs_software--db_secrets)
 * [`db_username`](#-ccs_software--db_username)
 * [`db_password`](#-ccs_software--db_password)
+* [`payloads`](#-ccs_software--payloads)
+* [`payload_slack`](#-ccs_software--payload_slack)
+* [`payload_squadcast`](#-ccs_software--payload_squadcast)
+* [`payload_host`](#-ccs_software--payload_host)
+* [`payload_instrument`](#-ccs_software--payload_instrument)
+* [`payload_site`](#-ccs_software--payload_site)
 * [`kafka_files`](#-ccs_software--kafka_files)
 * [`kafka_auths`](#-ccs_software--kafka_auths)
 * [`service_email`](#-ccs_software--service_email)
@@ -245,6 +251,54 @@ Data type: `Sensitive[String[1]]`
 Sensitive string giving CCS DB password.
 
 Default value: `Sensitive('pass')`
+
+##### <a name="-ccs_software--payloads"></a>`payloads`
+
+Data type: `Boolean`
+
+True to install payload URLs.
+
+Default value: `false`
+
+##### <a name="-ccs_software--payload_slack"></a>`payload_slack`
+
+Data type: `Sensitive[String[1]]`
+
+Sensitive string giving Slack payload URL.
+
+Default value: `Sensitive('https://localhost')`
+
+##### <a name="-ccs_software--payload_squadcast"></a>`payload_squadcast`
+
+Data type: `Sensitive[String[1]]`
+
+Sensitive string giving SquadCast payload URL.
+
+Default value: `Sensitive('https://localhost')`
+
+##### <a name="-ccs_software--payload_host"></a>`payload_host`
+
+Data type: `Optional[String]`
+
+Optional string giving hostname for payload comment.
+
+Default value: `$facts['networking']['fqdn']`
+
+##### <a name="-ccs_software--payload_instrument"></a>`payload_instrument`
+
+Data type: `String[1]`
+
+Optional string giving instrument for payload comment.
+
+Default value: `'instrument'`
+
+##### <a name="-ccs_software--payload_site"></a>`payload_site`
+
+Data type: `String[1]`
+
+Optional string giving site for payload comment.
+
+Default value: `'site'`
 
 ##### <a name="-ccs_software--kafka_files"></a>`kafka_files`
 
