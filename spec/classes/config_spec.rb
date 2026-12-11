@@ -46,6 +46,43 @@ org.lsst.ccs.apc.user = someuser
 "))
         end
       end
+
+      context 'with db_secrets' do
+        let(:params) do
+          {
+            db_secrets: true,
+            db_username: sensitive('someuser'),
+            db_password: sensitive('somepass'),
+          }
+        end
+
+        it do
+          is_expected.to contain_file('/etc/ccs/ccsDbSecrets.properties')
+            .with_content(sensitive(%r{^ccs_db.user=someuser$}))
+            .with_content(sensitive(%r{^ccs_db.password=somepass$}))
+        end
+      end
+
+      context 'with payloads' do
+        let(:params) do
+          {
+            payloads: true,
+            payload_host: 'lsstcam-mcm.cp',
+            payload_instrument: 'camera',
+            payload_site: 'summit',
+            payload_slack: sensitive('https://hooks.slack.com/services/foo/bar'),
+            payload_squadcast: sensitive('https://api.squadcast.com/v2/incidents/api/foo/bar'),
+          }
+        end
+
+        it do
+          is_expected.to contain_file('/etc/ccs/ccsPayloads.properties').with_content(sensitive("# This file is managed by Puppet; changes may be overwritten
+# ccsPayloads.properties for lsstcam-mcm.cp  (chain camera|camera-summit)
+slack.payload=https://hooks.slack.com/services/foo/bar
+squadcast.payload=https://api.squadcast.com/v2/incidents/api/foo/bar
+"))
+        end
+      end
     end
   end
 end

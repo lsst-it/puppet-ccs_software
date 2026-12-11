@@ -33,6 +33,17 @@ class ccs_software::config {
       'username' => $ccs_software::apc_pdu_username,
       'password' => $ccs_software::apc_pdu_password,
     },
+    'ccsDbSecrets.properties' => {
+      'username' => $ccs_software::db_username,
+      'password' => $ccs_software::db_password,
+    },
+    'ccsPayloads.properties' => {
+      'host'       => $ccs_software::payload_host,
+      'instrument' => $ccs_software::payload_instrument,
+      'site'       => $ccs_software::payload_site,
+      'slack'      => $ccs_software::payload_slack,
+      'squadcast'  => $ccs_software::payload_squadcast,
+    },
   }
 
   $attributes = {
@@ -44,6 +55,10 @@ class ccs_software::config {
 
   $etc_files.each |$file, $epp_vars| {
     if ($file == 'apc-pdu.properties') and !$ccs_software::apc_pdu {
+      next()
+    } elsif ($file == 'ccsDbSecrets.properties') and !$ccs_software::db_secrets {
+      next()
+    } elsif ($file == 'ccsPayloads.properties') and !$ccs_software::payloads {
       next()
     }
     file { "${etc_path}/${file}":

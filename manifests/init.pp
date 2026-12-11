@@ -73,6 +73,33 @@
 # @param apc_pdu_password
 #   Sensitive string giving APC PDU password.
 #
+# @param db_secrets
+#   True to install CCS DB credentials.
+#
+# @param db_username
+#   Sensitive string giving CCS DB username.
+#
+# @param db_password
+#   Sensitive string giving CCS DB password.
+#
+# @param payloads
+#   True to install payload URLs.
+#
+# @param payload_slack
+#   Sensitive string giving Slack payload URL.
+#
+# @param payload_squadcast
+#   Sensitive string giving SquadCast payload URL.
+#
+# @param payload_host
+#   Optional string giving hostname for payload comment.
+#
+# @param payload_instrument
+#   Optional string giving instrument for payload comment.
+#
+# @param payload_site
+#   Optional string giving site for payload comment.
+#
 # @param kafka_files
 #   Optional hash of kafka properties files and associated values.
 #   The special key "properties" is omitted from the resulting file name.
@@ -146,6 +173,15 @@ class ccs_software (
   Boolean                     $apc_pdu                 = false,
   Sensitive[String[1]]        $apc_pdu_username        = Sensitive('user'),
   Sensitive[String[1]]        $apc_pdu_password        = Sensitive('pass'),
+  Boolean                     $db_secrets              = false,
+  Sensitive[String[1]]        $db_username             = Sensitive('user'),
+  Sensitive[String[1]]        $db_password             = Sensitive('pass'),
+  Boolean                     $payloads                = false,
+  Sensitive[String[1]]        $payload_slack           = Sensitive('https://localhost'),
+  Sensitive[String[1]]        $payload_squadcast       = Sensitive('https://localhost'),
+  Optional[String]            $payload_host            = $facts['networking']['fqdn'],
+  String[1]                   $payload_instrument      = 'instrument',
+  String[1]                   $payload_site            = 'site',
   Hash[String, Hash]          $kafka_files             = {},
   Hash[String, Array[Variant[Sensitive[String],String]]] $kafka_auths  = {},
   String                      $service_email           = 'root@localhost',
