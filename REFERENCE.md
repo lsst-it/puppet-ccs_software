@@ -343,4 +343,3 @@ Data type: `Array[String]`
 Array of extra strings to add to the udp_ccs.properties file.
 
 Default value: `[]`
-
