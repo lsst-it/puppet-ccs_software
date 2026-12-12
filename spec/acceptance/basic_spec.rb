@@ -125,7 +125,7 @@ describe 'ccs_software class' do
       it { is_expected.to be_owned_by 'root' }
       it { is_expected.to be_grouped_into 'root' }
       it { is_expected.to be_mode '755' } # serverspec does not like a leading 0
-      its(:content) { is_expected.to match %r{archive_flag=n} }
+      its(:content) { is_expected.to include('archive_flag=n') }
     end
 
     describe file('/usr/local/bin/ccslog') do
@@ -448,12 +448,12 @@ describe 'ccs_software class' do
 
     describe file('/etc/systemd/system/comcam-mcm.service') do
       it { is_expected.to be_file }
-      its(:content) { is_expected.to match %r{WorkingDirectory=/home/ccs} }
+      its(:content) { is_expected.to include('WorkingDirectory=/home/ccs') }
     end
 
     describe file('/etc/systemd/system/h2db.service') do
       it { is_expected.to be_file }
-      its(:content) { is_expected.to match %r{ExecStart=/bin/h2db} }
+      its(:content) { is_expected.to include('ExecStart=/bin/h2db') }
     end
   end
 
