@@ -1,0 +1,10 @@
+<%- | String[1] $host,
+      String[1] $instrument,
+      String[1] $site,
+      Sensitive[String[1]] $slack,
+      Sensitive[String[1]] $squadcast
+| -%>
+# This file is managed by Puppet; changes may be overwritten
+# ccsPayloads.properties for <%= $host %>  (chain <%= $instrument %>|<%= $instrument %>-<%= $site %>)
+slack.payload=<%= $slack %>
+squadcast.payload=<%= $squadcast %>
