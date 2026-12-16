@@ -37,6 +37,13 @@ class ccs_software::config {
       'username' => $ccs_software::db_username,
       'password' => $ccs_software::db_password,
     },
+    'ccsDbReadSecrets.properties' => {
+      'username' => $ccs_software::dbread_username,
+      'password' => $ccs_software::dbread_password,
+      'host'     => $ccs_software::dbread_host,
+      'port'     => $ccs_software::dbread_port,
+      'database' => $ccs_software::dbread_database,
+    },
     'ccsPayloads.properties' => {
       'host'       => $ccs_software::payload_host,
       'instrument' => $ccs_software::payload_instrument,
@@ -57,6 +64,8 @@ class ccs_software::config {
     if ($file == 'apc-pdu.properties') and !$ccs_software::apc_pdu {
       next()
     } elsif ($file == 'ccsDbSecrets.properties') and !$ccs_software::db_secrets {
+      next()
+    } elsif ($file == 'ccsDbReadSecrets.properties') and !$ccs_software::dbread_secrets {
       next()
     } elsif ($file == 'ccsPayloads.properties') and !$ccs_software::payloads {
       next()
