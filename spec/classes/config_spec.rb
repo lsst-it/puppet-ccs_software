@@ -63,6 +63,28 @@ org.lsst.ccs.apc.user = someuser
         end
       end
 
+      context 'with dbread_secrets' do
+        let(:params) do
+          {
+            dbread_secrets: true,
+            dbread_username: sensitive('readuser'),
+            dbread_password: sensitive('readpass'),
+            dbread_host: 'somehost.com',
+            dbread_port: '1234',
+            dbread_database: 'somedb',
+          }
+        end
+
+        it do
+          is_expected.to contain_file('/etc/ccs/ccsDbReadSecrets.properties')
+            .with_content(sensitive(%r{^ccs_db.user=readuser$}))
+            .with_content(sensitive(%r{^ccs_db.password=readpass$}))
+            .with_content(sensitive(%r{^ccs_db.host=somehost.com$}))
+            .with_content(sensitive(%r{^ccs_db.port=1234$}))
+            .with_content(sensitive(%r{^ccs_db.database=somedb$}))
+        end
+      end
+
       context 'with payloads' do
         let(:params) do
           {

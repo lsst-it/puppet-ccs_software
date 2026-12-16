@@ -49,6 +49,12 @@ The following parameters are available in the `ccs_software` class:
 * [`db_secrets`](#-ccs_software--db_secrets)
 * [`db_username`](#-ccs_software--db_username)
 * [`db_password`](#-ccs_software--db_password)
+* [`dbread_secrets`](#-ccs_software--dbread_secrets)
+* [`dbread_username`](#-ccs_software--dbread_username)
+* [`dbread_password`](#-ccs_software--dbread_password)
+* [`dbread_host`](#-ccs_software--dbread_host)
+* [`dbread_port`](#-ccs_software--dbread_port)
+* [`dbread_database`](#-ccs_software--dbread_database)
 * [`payloads`](#-ccs_software--payloads)
 * [`payload_slack`](#-ccs_software--payload_slack)
 * [`payload_squadcast`](#-ccs_software--payload_squadcast)
@@ -251,6 +257,54 @@ Data type: `Sensitive[String[1]]`
 Sensitive string giving CCS DB password.
 
 Default value: `Sensitive('pass')`
+
+##### <a name="-ccs_software--dbread_secrets"></a>`dbread_secrets`
+
+Data type: `Boolean`
+
+True to install CCS DB read credentials.
+
+Default value: `false`
+
+##### <a name="-ccs_software--dbread_username"></a>`dbread_username`
+
+Data type: `Sensitive[String[1]]`
+
+Sensitive string giving CCS DB read username.
+
+Default value: `Sensitive('user')`
+
+##### <a name="-ccs_software--dbread_password"></a>`dbread_password`
+
+Data type: `Sensitive[String[1]]`
+
+Sensitive string giving CCS DB read password.
+
+Default value: `Sensitive('pass')`
+
+##### <a name="-ccs_software--dbread_host"></a>`dbread_host`
+
+Data type: `String[1]`
+
+String giving CCS DB host.
+
+Default value: `'localhost'`
+
+##### <a name="-ccs_software--dbread_port"></a>`dbread_port`
+
+Data type: `String[1]`
+
+String giving CCS DB port.
+
+Default value: `'3306'`
+
+##### <a name="-ccs_software--dbread_database"></a>`dbread_database`
+
+Data type: `String[1]`
+
+String giving CCS DB database.
+
+Default value: `'ccsdbprod'`
 
 ##### <a name="-ccs_software--payloads"></a>`payloads`
 

@@ -82,6 +82,24 @@
 # @param db_password
 #   Sensitive string giving CCS DB password.
 #
+# @param dbread_secrets
+#   True to install CCS DB read credentials.
+#
+# @param dbread_username
+#   Sensitive string giving CCS DB read username.
+#
+# @param dbread_password
+#   Sensitive string giving CCS DB read password.
+#
+# @param dbread_host
+#   String giving CCS DB host.
+#
+# @param dbread_port
+#   String giving CCS DB port.
+#
+# @param dbread_database
+#   String giving CCS DB database.
+#
 # @param payloads
 #   True to install payload URLs.
 #
@@ -176,6 +194,12 @@ class ccs_software (
   Boolean                     $db_secrets              = false,
   Sensitive[String[1]]        $db_username             = Sensitive('user'),
   Sensitive[String[1]]        $db_password             = Sensitive('pass'),
+  Boolean                     $dbread_secrets          = false,
+  Sensitive[String[1]]        $dbread_username         = Sensitive('user'),
+  Sensitive[String[1]]        $dbread_password         = Sensitive('pass'),
+  String[1]                   $dbread_host             = 'localhost',
+  String[1]                   $dbread_port             = '3306',
+  String[1]                   $dbread_database         = 'ccsdbprod',
   Boolean                     $payloads                = false,
   Sensitive[String[1]]        $payload_slack           = Sensitive('https://localhost'),
   Sensitive[String[1]]        $payload_squadcast       = Sensitive('https://localhost'),
