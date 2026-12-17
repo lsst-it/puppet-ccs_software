@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v3.3.0](https://github.com/lsst-it/puppet-ccs_software/tree/v3.3.0) (2026-12-16)
+
+[Full Changelog](https://github.com/lsst-it/puppet-ccs_software/compare/v3.2.1...v3.3.0)
+
+**Implemented enhancements:**
+
+- Add new config file ccsDbReadSecrets.properties [\#125](https://github.com/lsst-it/puppet-ccs_software/pull/125) ([glennmorris](https://github.com/glennmorris))
+- Update dependency saz/sudo to v11 [\#123](https://github.com/lsst-it/puppet-ccs_software/pull/123) ([renovate[bot]](https://github.com/apps/renovate))
+- Add new config files with credentials [\#122](https://github.com/lsst-it/puppet-ccs_software/pull/122) ([glennmorris](https://github.com/glennmorris))
+- Update dependency simp/dconf to v3 [\#121](https://github.com/lsst-it/puppet-ccs_software/pull/121) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency saz/sudo to v10 [\#120](https://github.com/lsst-it/puppet-ccs_software/pull/120) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency puppetlabs/vcsrepo to v8 [\#119](https://github.com/lsst-it/puppet-ccs_software/pull/119) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency puppetlabs/stdlib to v10 [\#118](https://github.com/lsst-it/puppet-ccs_software/pull/118) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency puppet/systemd to v11 [\#117](https://github.com/lsst-it/puppet-ccs_software/pull/117) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency voxpupuli-test to v15 [\#116](https://github.com/lsst-it/puppet-ccs_software/pull/116) ([renovate[bot]](https://github.com/apps/renovate))
+- Update actions/labeler action to v7 [\#115](https://github.com/lsst-it/puppet-ccs_software/pull/115) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [v3.2.1](https://github.com/lsst-it/puppet-ccs_software/tree/v3.2.1) (2026-06-30)
 
 [Full Changelog](https://github.com/lsst-it/puppet-ccs_software/compare/v3.2.0...v3.2.1)
